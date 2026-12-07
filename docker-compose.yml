@@ -5,6 +5,7 @@ services:
       - HISTFILE=/app/tmp/.bash_history
       - BUNDLE_PATH=/bundle
       - BUNDLE_CONFIG=/app/.bundle/config
+      - BUNDLE_FORCE_RUBY_PLATFORM=true
       - REDIS_URL=redis://redis:6379/0
       - SCHKED_POSTGRES_URL=postgres://schked:schked@postgres:5432/schked
       - SCHKED_MYSQL_URL=mysql2://schked:schked@mysql:3306/schked

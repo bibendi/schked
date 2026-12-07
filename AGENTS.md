@@ -16,12 +16,14 @@ dip standardrb       # lint
 dip rspec agnostic   # core tests (spec/lib)
 dip rspec rails      # Rails integration tests (spec/rails) + ActiveRecord adapter integration
 dip rspec redlock.1  # redlock 1.x compatibility tests
+dip rspec connection_pool.2  # connection_pool 2.x compatibility tests
+dip rspec connection_pool.3  # connection_pool 3.x compatibility tests (Ruby 3.2+)
 dip rspec postgres   # real Postgres integration (spec/integration)
 dip rspec mysql      # real MySQL integration (spec/integration)
 dip rspec sequel     # real Sequel adapter integration (spec/integration)
 ```
 
-CI runs in this order: `standardrb` → `rspec agnostic` → `rspec rails` → `rspec redlock.1` → `rspec postgres` → `rspec mysql` → `rspec sequel`. Rails 8 is tested only on Ruby 3.2+; database integration suites are gated on Ruby ≥ 3.0.
+CI runs in this order: `standardrb` → `rspec agnostic` → `rspec rails` → `rspec redlock.1` → `rspec connection_pool.2` → `rspec connection_pool.3` → `rspec postgres` → `rspec mysql` → `rspec sequel`. Rails 8 and connection_pool 3.x are tested only on Ruby 3.2+; database integration suites are gated on Ruby ≥ 3.0.
 
 ## Tooling
 

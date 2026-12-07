@@ -33,6 +33,16 @@ appraise "redlock.1" do
   gem "redlock", "~> 1.3"
 end
 
+appraise "connection_pool.2" do
+  gem "connection_pool", "~> 2.0"
+end
+
+if RUBY_VERSION >= "3.2"
+  appraise "connection_pool.3" do
+    gem "connection_pool", "~> 3.0"
+  end
+end
+
 appraise "postgres" do
   gem "activerecord"
   gem "pg", "~> 1.5"

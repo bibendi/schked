@@ -30,7 +30,7 @@ Gem::Specification.new do |s|
   s.required_ruby_version = ">= 3.0"
 
   s.add_dependency "logger"
-  s.add_dependency "connection_pool", "~> 2.0"
+  s.add_dependency "connection_pool", ">= 2.0", "< 4"
   s.add_dependency "redlock", "> 1.0", "< 3.0"
   s.add_dependency "rufus-scheduler", "~> 3.0"
   s.add_dependency "thor"
