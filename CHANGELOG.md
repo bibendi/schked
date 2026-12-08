@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1] - 2026-12-08
+
+- Added support for `connection_pool` 3.x in addition to 2.x. [#44]
+
 ## [2.0.0] - 2026-08-23
 
 - Added an opt-in per-job deduplication mode for multi-instance deployments. The single-active-instance Redis lock remains one of the supported strategies. Set `job_run_store = :redis`, `:database`, or a custom object to enable dedup. [#43]
