@@ -1,5 +1,9 @@
 # frozen_string_literal: true
 
+# pg 1.7.x ships a precompiled binary that requires GLIBC >= 2.33; CI runs
+# Ruby 3.0 on Debian bullseye (GLIBC 2.31), so pin pg < 1.7 for that version.
+PG_VERSION = RUBY_VERSION < "3.1" ? ["~> 1.5", "< 1.7"] : ["~> 1.5"]
+
 # Test without any framework
 appraise "agnostic" do
 end
@@ -11,21 +15,21 @@ appraise "rails.6" do
   gem "bigdecimal"
   gem "mutex_m"
   gem "tsort"
-  gem "pg", "~> 1.5"
+  gem "pg", *PG_VERSION
 end
 
 appraise "rails.7" do
   gem "rails", "~> 7"
   gem "bigdecimal"
   gem "mutex_m"
-  gem "pg", "~> 1.5"
+  gem "pg", *PG_VERSION
 end
 
 if RUBY_VERSION >= "3.2"
   appraise "rails.8" do
     gem "rails", "~> 8"
     gem "bigdecimal"
-    gem "pg", "~> 1.5"
+    gem "pg", *PG_VERSION
   end
 end
 
@@ -45,7 +49,7 @@ end
 
 appraise "postgres" do
   gem "activerecord"
-  gem "pg", "~> 1.5"
+  gem "pg", *PG_VERSION
 end
 
 appraise "mysql" do
@@ -56,6 +60,6 @@ end
 
 appraise "sequel" do
   gem "sequel", "~> 5.0"
-  gem "pg", "~> 1.5"
+  gem "pg", *PG_VERSION
   gem "mysql2", "~> 0.5"
 end
