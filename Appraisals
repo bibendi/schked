@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # pg 1.7.x ships a precompiled binary that requires GLIBC >= 2.33; CI runs
-# Ruby 3.0 on Debian bullseye (GLIBC 2.31), so pin pg < 1.7 for that version.
-PG_VERSION = RUBY_VERSION < "3.1" ? ["~> 1.5", "< 1.7"] : ["~> 1.5"]
+# Ruby 3.0/3.1 on Debian bullseye (GLIBC 2.31), so pin pg < 1.7 for that version.
+PG_VERSION = (Gem::Version.new(RUBY_VERSION) < Gem::Version.new("3.2")) ? ["~> 1.5", "< 1.7"] : ["~> 1.5"]
 
 # Test without any framework
 appraise "agnostic" do
