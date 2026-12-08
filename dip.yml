@@ -38,6 +38,14 @@ interaction:
         default_args: spec/lib
         command: bundle exec appraisal redlock.1 bundle exec rspec
 
+      connection_pool.2:
+        default_args: spec/lib
+        command: bundle exec appraisal connection_pool.2 bundle exec rspec
+
+      connection_pool.3:
+        default_args: spec/lib
+        command: bundle exec appraisal connection_pool.3 bundle exec rspec
+
       postgres:
         default_args: spec/integration/database_job_run_store_postgres_spec.rb
         command: bundle exec appraisal postgres bundle exec rspec

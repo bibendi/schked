@@ -63,6 +63,11 @@ jobs:
         run: dip rspec rails
       - name: Run Redlock tests
         run: dip rspec redlock.1
+      - name: Run connection_pool 2.x tests
+        run: dip rspec connection_pool.2
+      - name: Run connection_pool 3.x tests
+        if: ${{ !contains(fromJson('["3.0", "3.1"]'), matrix.ruby) }}
+        run: dip rspec connection_pool.3
       - name: Run Postgres tests
         run: dip rspec postgres
       - name: Run MySQL tests
