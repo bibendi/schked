@@ -5,6 +5,10 @@ services:
       - HISTFILE=/app/tmp/.bash_history
       - BUNDLE_PATH=/bundle
       - BUNDLE_CONFIG=/app/.bundle/config
+      # Fresh pg 1.7.x ships a precompiled binary requiring GLIBC >= 2.33, but
+      # 3.0/3.1 run on Debian bullseye (GLIBC 2.31). Build pg from source so it
+      # compiles against the image's glibc.
+      - BUNDLE_FORCE_RUBY_PLATFORM=true
       - REDIS_URL=redis://redis:6379/0
       - SCHKED_POSTGRES_URL=postgres://schked:schked@postgres:5432/schked
       - SCHKED_MYSQL_URL=mysql2://schked:schked@mysql:3306/schked
